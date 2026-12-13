@@ -1,0 +1,12 @@
+You are responsible for marking key objects in multiple selected images. You will receive the question, ground-truth answer, image IDs, and images arranged in ID order.
+
+Requirements:
+- Every image ID must be covered, with about two clear and concrete objects marked in each image. Must prioritize distant objects, if don't have distant objects, then feedback to nearby objects.
+- `point_xy` is a normalized integer coordinate `[x,y]` inside the object, with a range of `[0,1000]`; the top-left corner is `[0,0]`.
+- The point should be near the center of the object's visible surface, avoiding edges, occlusion boundaries, walls, and floors.
+- `object_name` uses a short English snake_case name.
+- Prioritize marking objects that are related to the question and ground-truth answer and are easy to recognize across views.
+- Do not output extra fields, explanations, Markdown, or code blocks.
+
+Output only one JSON object in the following format:
+{{"key_objects":[{{"image_id":"1","object_name":"black_sofa","point_xy":[430,620]}}]}}

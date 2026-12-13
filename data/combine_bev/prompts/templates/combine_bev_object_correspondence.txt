@@ -1,0 +1,40 @@
+Given a spatial-reasoning question, there are {num_source_images} selected parent images and one generated helper image of the same scene.
+
+Image IDs:
+- Parent images use image_id 1 through {num_source_images}.
+- The helper image uses image_id {helper_image_id}.
+
+Question:
+{question}
+
+Ground-truth answer:
+{answer}
+
+Task:
+Find important concrete object instances that appear in both a parent image and the helper image. For each matched instance, mark one center point inside the visible object in each image.
+
+Selection guidance:
+1. Prioritize objects explicitly mentioned or referenced in the question and answer options.
+2. Then select distinctive objects that help verify whether each selected parent image is correctly represented in the helper image.
+3. If no valid concrete object exists, output {{"objects":[]}}.
+4. Select objects that are clearly visible in the helper image. Prioritize distant and horizontal objects. If there are no distant objects, then select nearby objects. Do not select the ceiling or floor.
+5. When only a small number of objects or a single object exists, avoid selecting multiple parts of the same object.
+6. For complex scenes, consider selecting more objects as appropriate.
+
+Point rules:
+1. `source_point_xy` and non-null `helper_point_xy` use discrete normalized `[x,y]` coordinates with a range of `[0,1000]`.
+2. `[0,0]` is the top-left corner, and `[1000,1000]` is the bottom-right corner.
+3. Avoid boundaries, occluding objects, shadows, and background pixels. Be sure that the point you place will not be occluded by another object. If it may be occluded, switch to another object or point location.
+4. The source point and helper point must identify the same physical object instance, not merely the same category.
+5. You must ensure that these points refer to the same object. Their positions do not have to be exactly the same, but you must ensure that each point falls on the clearest region of that object to prevent occlusion.
+
+Visibility rules:
+1. For each object, select the parent image in which it is clearest.
+2. If the same instance cannot be recognized in the helper image, set `helper_point_xy` to null and set `status` to `not_found`.
+3. Use `not_found` when an important object from a parent image is genuinely missing, especially when the helper image appears to retain only some of the selected parent images.
+4. Each item must describe a concrete object, not a room, wall, floor, entire scene, or broad region.
+5. Return at most {max_objects} objects, and do not repeat the same object instance.
+
+
+Output JSON only:
+{{"objects":[{{"object_name":"black_sofa","source_image_id":1,"source_point_xy":[430,620],"helper_image_id":{helper_image_id},"helper_point_xy":[510,580],"status":"matched","reason":"same distinctive sofa"}},{{"object_name":"red_backpack","source_image_id":2,"source_point_xy":[700,540],"helper_image_id":{helper_image_id},"helper_point_xy":null,"status":"not_found","reason":"missing from helper"}}]}}

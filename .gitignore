@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Local configuration
+.env
+.env.*
+!.env.example
+
+# Editors and operating systems
+.idea/
+.vscode/
+.DS_Store
+
+# Downloaded and generated research data
+/.downloads/
+/data/.cache/data/
+/data/.staging/
+/tools/third_party/
+
+# Experiment artifacts
+/checkpoints/
+/log/
+/logs/
+/.logs/
+/outputs/
+/workplace/
+/build/

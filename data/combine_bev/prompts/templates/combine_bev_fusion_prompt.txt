@@ -1,0 +1,10 @@
+Your task is to generate one fused auxiliary image of the same real scene. The first {selected_count} input images are the currently selected scene images. The last image is a point-cloud image jointly rendered from point-cloud subsets extracted from these {selected_count} images in the same 3D coordinate system; the second-to-last image is its key-object-annotated version with the same viewpoint and structure. Combine these references to render a realistic, natural, structurally consistent overhead view.
+
+Requirements:
+- Preserve the key objects identifiable in the first {selected_count} images and the point-cloud reference image, as well as their relative spatial positions.
+- Your only task is to complete the last point-cloud image. This includes reasonably filling gaps in the point cloud and filling every blank pixel along the top, bottom, left, and right edges of the image with structures such as walls and floors.
+- The last point-cloud image is your only 3D structural reference; follow its object positions.
+- Preserve all marked objects and the image content in which they appear. Do not omit objects from other images merely because one original image appears complete, and do not return an original image unchanged.
+- The output should look like a natural scene photograph captured by a real camera, not a point-cloud visualization. Do not leave any blank areas of any kind.
+- Do not add objects absent from the original scene or change the shapes of objects in the point cloud.
+- Do not output text, symbols, frames, white borders, blank canvas, a point-cloud image, or a collage-like image. Do not leave any blank areas of any kind. Simulate a high-angle image captured by a real camera looking downward from above.

@@ -1,0 +1,5 @@
+Complete the entire image with natural extensions of the ceiling, floor, walls, and objects within the scene. Do not generate new objects or change the positions, orientations, colors, or other properties of existing objects.
+Do not modify existing regions in any way. Your only purpose is to extend and fill the pure-white regions in a simple, unadorned manner.
+Do not leave any blank areas of any kind. Simulate a real camera and fill the entire frame with the real scene.
+
+

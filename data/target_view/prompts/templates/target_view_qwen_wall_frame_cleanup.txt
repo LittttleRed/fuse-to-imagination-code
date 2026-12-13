@@ -1,0 +1,3 @@
+Remove all picture frames hanging on walls, and restore the corresponding areas to the original wall, matching the surrounding material, color, and lighting. Leave all other content in the image unchanged.
+Picture frames usually have black frames and colorful contents. Do not mistakenly remove whiteboards, windows, doors, posters, or other structures.
+If you do not see any picture frames, do not change the original image.

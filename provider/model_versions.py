@@ -1,0 +1,17 @@
+"""Pinned upstream source and model revisions for local geometry providers."""
+
+VGGT_SOURCE_REVISION = "a288dd0f14786c93483e45524328726ab7b1b4ce"
+VGGT_MODEL_REVISION = "860abec7937da0a4c03c41d3c269c366e82abdf9"
+
+SAM2_SOURCE_REVISION = "2b90b9f5ceec907a1c18123530e92e794ad901a4"
+SAM2_CHECKPOINT_URL = (
+    "https://dl.fbaipublicfiles.com/segment_anything_2/092824/"
+    "sam2.1_hiera_large.pt"
+)
+SAM2_CHECKPOINT_SHA256 = (
+    "2647878d5dfa5098f2f8649825738a9345572bae2d4350a2468587ece47dd318"
+)
+
+ORIENT_ANYTHING_SOURCE_REVISION = "759282c26e924988c952d6d33212c48349dc9aff"
+ORIENT_ANYTHING_MODEL_REVISION = "ecfa089828d9fab521d47133bedbdbfdef151cd4"
+DINOV2_LARGE_REVISION = "47b73eefe95e8d44ec3623f8890bd894b6ea2d6c"

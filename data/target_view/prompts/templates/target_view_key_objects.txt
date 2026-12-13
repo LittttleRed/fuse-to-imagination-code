@@ -1,0 +1,33 @@
+You are selecting concrete visual entities for first-person target-view planning.
+
+Question:
+{question}
+
+Answer options:
+{options_json}
+
+Scene images:
+The request contains {num_reference_images} reference images from the same static scene. Treat all images as original images; there is no need to distinguish their sources.
+
+Their attachment order and required string image IDs are as follows:
+{image_catalog_json}
+
+Task:
+Identify concrete physical objects that are important for deciding, generating, or verifying a useful first-person view for this question.
+
+Output example:
+{"objects":[{"object_name":"wooden_table","image_id":"1","point_xy":[440,560]}]}
+Selection priority:
+1. Objects explicitly mentioned in the question text or answer options.
+2. Distant objects present in the images.
+3. Nearby objects present in the images.
+
+Rules:
+Return three to {max_objects} objects. You are encouraged to select more objects and should include nearby objects as well as distant objects such as windows and door frames.
+Every entry must contain exactly object_name, image_id, and point_xy.
+image_id must be one of the quoted string IDs in the scene-image catalog. You may select an object from any input image.
+If the same physical instance appears in multiple images, keep only the image in which it is clearest.
+object_name must be a short English snake_case instance description, such as black_sofa or red_backpack.
+point_xy must be an integer [x,y] coordinate point inside a stably visible region of the object, using the inclusive normalized range [0,1000] for each axis.
+Select the object's geometric center whenever possible. Avoid outlines, occlusion boundaries, shadows, reflections, and tiny incidental objects.
+Return only one JSON object containing exactly one objects field. Do not return Markdown or comments.

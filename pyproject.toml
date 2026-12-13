@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "unified-spatial-reasoning"
+version = "0.1.0"
+description = "WDS-first data pipeline and Combine-BEV spatial reasoning prototype."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "huggingface-hub[hf-xet]==0.36.2",
+    "httpx==0.28.1",
+    "matplotlib==3.11.1",
+    "numpy==2.5.1",
+    "opencv-python-headless==4.10.0.84",
+    "openai==2.46.0",
+    "pillow==12.3.0",
+    "pyarrow==25.0.0",
+    "protobuf==7.35.1",
+    "python-dotenv==1.2.2",
+    "requests==2.34.2",
+    "scipy==1.18.1",
+    "torch==2.7.0",
+    "torchvision==0.22.0",
+    "transformers==4.57.1",
+]
+
+[dependency-groups]
+dev = [
+    "pytest==9.1.1",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = [
+    "data*",
+    "provider*",
+]
+
+[tool.setuptools.package-data]
+"data.combine_bev.prompts" = ["templates/*.txt"]
+"data.spatial_interleave.prompts" = ["templates/*.txt"]
+"data.target_view.prompts" = ["templates/*.txt"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
