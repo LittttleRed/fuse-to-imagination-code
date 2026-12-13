@@ -12,6 +12,10 @@
 </p>
 
 <p align="center">
+    <a href="https://littttlered.github.io/fuse-to-imagination/">🌐 Homepage</a>
+</p>
+
+<p align="center">
   <img src="asserts/page_teaser.png" alt="Fuse-to-Imagination teaser" width="100%">
 </p>
 
