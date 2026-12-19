@@ -13,6 +13,7 @@
 
 <p align="center">
     <a href="https://littttlered.github.io/fuse-to-imagination/">🌐 Homepage</a>
+    &nbsp;·&nbsp; <a href="https://arxiv.org/abs/2612.23932">arXiv</a>
 </p>
 
 <p align="center">
@@ -58,4 +59,18 @@ The other supported sources are MindCube, SPAR-7M-RGBD, SpatialLadder, and CA-VQ
 - [Dataset sources and published selection indexes](docs/dataset.md)
 - [Pipeline commands, device placement, and resumption](docs/usage.md)
 
-Citation information will be added with the public paper release. Check upstream dataset, model, and API licenses before downloading or redistributing their assets.
+Check upstream dataset, model, and API licenses before downloading or redistributing their assets.
+
+## Citation
+
+```bibtex
+@misc{guo2026fusetoimaginationgeometricallygroundedprogressive,
+      title={Fuse-to-Imagination: Geometrically Grounded Progressive Spatial Reasoning},
+      author={Haoyu Guo and Zeren Chen and Xiaoya Lu and Lehan He and Guanxu Chen and Jing Shao and Zhelun Shi and Lu Sheng},
+      year={2026},
+      eprint={2612.23932},
+      archivePrefix={arXiv},
+      primaryClass={cs.CV},
+      url={https://arxiv.org/abs/2612.23932},
+}
+```
